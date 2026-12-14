@@ -2,248 +2,1053 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Shimelis Regassa | Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shimelis Regassa | Competitive Programmer & Full-Stack Developer</title>
+  
+  <!-- Meta / SEO -->
+  <meta name="description" content="Portfolio of Shimelis Regassa — Computer Science & Engineering student at ASTU, Competitive Programmer, and Full-Stack Software Developer." />
+  <meta name="keywords" content="Shimelis Regassa, ASTU, Competitive Programming, Software Engineer, Codeforces, LeetCode, Full Stack Developer, Mo'ata Zewude Furniture" />
+  <meta name="author" content="Shimelis Regassa" />
+
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tabler Icons Webfont -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <nav id="mainNav">
-    <div class="nav-logo">SR.</div>
-    <div class="nav-links">
-      <a href="#about" onclick="scrollTo('about')">About</a>
-      <a href="#skills" onclick="scrollTo('skills')">Skills</a>
-      <a href="#projects" onclick="scrollTo('projects')">Projects</a>
-      <a href="#testimonials" onclick="scrollTo('testimonials')">Testimonials</a>
-      <a href="#contact" onclick="scrollTo('contact')">Contact</a>
-    </div>
-    <!-- Hamburger button: only visible on mobile via CSS -->
-    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
+  <!-- Ambient Interactive Background Canvas -->
+  <canvas id="ambient-canvas"></canvas>
 
-  <!-- Mobile dropdown menu -->
+  <!-- Sticky Modern Navigation -->
+  <header>
+    <nav id="mainNav">
+      <a href="#home" class="nav-brand">
+        <span class="brand-bracket">&lt;</span>
+        <span class="brand-name">SR</span>
+        <span class="brand-dot">.</span>
+        <span class="brand-bracket">/&gt;</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#cp-hub" class="nav-link" data-section="cp-hub">Competitive Programming</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills &amp; DSA</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#terminal" class="nav-link" data-section="terminal">Terminal</a>
+        <a href="#testimonials" class="nav-link" data-section="testimonials">Kind Words</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://github.com/ShimelisRegassa" target="_blank" rel="noopener noreferrer" class="nav-icon-link" title="GitHub Profile">
+          <i class="ti ti-brand-github"></i>
+        </a>
+        <a href="https://leetcode.com/u/shimexR/" target="_blank" rel="noopener noreferrer" class="nav-icon-link" title="LeetCode Profile">
+          <i class="ti ti-code"></i>
+        </a>
+        <a href="#contact" class="btn-nav-cta">
+          <span>Let's Talk</span>
+          <i class="ti ti-arrow-up-right"></i>
+        </a>
+        <!-- Hamburger Button for Mobile -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#about" data-section="about" onclick="closeMobileMenu(); scrollTo('about')">
-      <i class="ti ti-user"></i> About
-    </a>
-    <a href="#skills" data-section="skills" onclick="closeMobileMenu(); scrollTo('skills')">
-      <i class="ti ti-tool"></i> Skills
-    </a>
-    <a href="#projects" data-section="projects" onclick="closeMobileMenu(); scrollTo('projects')">
-      <i class="ti ti-folder"></i> Projects
-    </a>
-    <a href="#testimonials" data-section="testimonials" onclick="closeMobileMenu(); scrollTo('testimonials')">
-      <i class="ti ti-quote"></i> Testimonials
-    </a>
-    <a href="#contact" data-section="contact" onclick="closeMobileMenu(); scrollTo('contact')">
-      <i class="ti ti-mail"></i> Contact
-    </a>
-  </div>
-
-  <div class="hero" id="about">
-    <div class="hero-left">
-      <h1>Hi, I'm<br><span class="accent">Shimelis Regassa</span></h1>
-      <p class="typed-line">I'm a <span class="typed-text" id="typed"></span><span class="cursor">|</span></p>
-      <p class="hero-sub">Passionate CSE student at ASTU building elegant frontends and 
-        sharpening problem-solving skills through competitive programming.
-         I focus on turning concepts into fast, beautifully designed web apps that feel natural to use.</p>
-      <div class="hero-tags">
-        <span class="tag">Frontend Developer</span>
-        <span class="tag">Competitive Programmer</span>
-        <span class="tag">CSE Student</span>
+    <div class="mobile-menu-inner">
+      <a href="#about" class="mobile-nav-link" data-section="about">
+        <i class="ti ti-user"></i> About
+      </a>
+      <a href="#cp-hub" class="mobile-nav-link" data-section="cp-hub">
+        <i class="ti ti-trophy"></i> Competitive Programming
+      </a>
+      <a href="#skills" class="mobile-nav-link" data-section="skills">
+        <i class="ti ti-cpu"></i> Skills &amp; DSA
+      </a>
+      <a href="#projects" class="mobile-nav-link" data-section="projects">
+        <i class="ti ti-layers-linked"></i> Projects
+      </a>
+      <a href="#terminal" class="mobile-nav-link" data-section="terminal">
+        <i class="ti ti-terminal-2"></i> CLI Terminal
+      </a>
+      <a href="#testimonials" class="mobile-nav-link" data-section="testimonials">
+        <i class="ti ti-message-2-code"></i> Testimonials
+      </a>
+      <a href="#contact" class="mobile-nav-link" data-section="contact">
+        <i class="ti ti-mail-fast"></i> Contact
+      </a>
+      <div class="mobile-menu-footer">
+        <a href="https://github.com/ShimelisRegassa" target="_blank" class="mobile-social-link"><i class="ti ti-brand-github"></i> GitHub</a>
+        <a href="https://codeforces.com/profile/shime" target="_blank" class="mobile-social-link"><i class="ti ti-trophy"></i> Codeforces</a>
+        <a href="https://leetcode.com/u/shimexR/" target="_blank" class="mobile-social-link"><i class="ti ti-code"></i> LeetCode</a>
       </div>
-     <div class="hero-actions">
-  <a href="#projects" class="btn-primary" style="text-decoration: none;">
-    <i class="ti ti-folder"></i> View Projects
-  </a>
-  
-  <a href="mailto:shimelisregassa6@gmail.com" class="btn-secondary" style="text-decoration: none;">
-    <i class="ti ti-mail"></i> Hire Me
-  </a>
-</div>
-    </div>
-
-    <div class="avatar-wrap">
-      <div class="avatar-ring"></div>
-      <img class="avatar-img" src="image/80344f2a33684e108f63b0e10e701cb9.jpg" alt="Shimelis Regassa">
-      <div class="status-dot"></div>
     </div>
   </div>
 
-  <div class="stats-bar">
-    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">CP Platforms</div></div>
-    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Projects Built</div></div>
-    <div class="stat"><div class="stat-num">3rd</div><div class="stat-label">Year at ASTU</div></div>
-  </div>
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="hero-container">
+        <div class="hero-content">
+          <!-- Availability Badge -->
+          <div class="status-pill">
+            <span class="status-indicator"></span>
+            <span class="status-text">Available for Software Roles &amp; Problem Solving</span>
+          </div>
 
-  <section id="skills">
-    <div class="section-label">What I work with</div>
-    <h2>Skills &amp; Technologies</h2>
-    <div class="skills-grid">
-      <div class="skill-card"><i class="ti ti-brand-html5 skill-icon">
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Shimelis Regassa</span>
+          </h1>
 
-      </i><div class="skill-name">HTML5</div><div class="skill-level">
-        <div class="skill-bar" style="width:88%"></div></div></div>
-      <div class="skill-card"><i class="ti ti-brand-css3 skill-icon">
+          <div class="hero-role-wrapper">
+            <span class="role-prefix">&gt; </span>
+            <span class="typed-text" id="typed"></span>
+            <span class="cursor">_</span>
+          </div>
 
-      </i><div class="skill-name">CSS3</div><div class="skill-level">
-        <div class="skill-bar" style="width:82%"></div></div></div>
-      <div class="skill-card"><i class="ti ti-brand-javascript skill-icon">
+          <p class="hero-description">
+            3rd Year Computer Science &amp; Engineering student at <strong>ASTU</strong>. 
+            Passionate about algorithmic problem solving, clean architectures, and building production-ready, full-stack web applications with high performance and intuitive UX.
+          </p>
 
-      </i><div class="skill-name">JavaScript/Java</div><div class="skill-level">
-        <div class="skill-bar" style="width:75%"></div></div></div>
-<div class="skill-card">
-  <i class="ti ti-database skill-icon"></i>
-  <span class="skill-name">Database</span>
-  <div class="skill-level">
-    <div class="skill-bar" style="width: 80%;"></div> 
-  </div>
-</div>
-<div class="skill-card">
-  <i class="ti ti-brand-python skill-icon"></i>
-  <span class="skill-name">Python</span>
-  <div class="skill-level">
-    <div class="skill-bar" style="width: 85%;"></div> 
-  </div>
-</div>
-      <div class="skill-card"><i class="ti ti-code skill-icon"></i>
-        <div class="skill-name">C++ / DSA
+          <!-- Core CP / Tech Badges -->
+          <div class="hero-tags">
+            <span class="hero-badge"><i class="ti ti-braces"></i> Python / JS / Java / C++</span>
+            <span class="hero-badge"><i class="ti ti-binary-tree"></i> Sliding Window &amp; O(N log N)</span>
+            <span class="hero-badge"><i class="ti ti-server"></i> Full-Stack &amp; RESTful APIs</span>
+            <span class="hero-badge"><i class="ti ti-school"></i> ASTU CSE</span>
+          </div>
 
-      </div><div class="skill-level"><div class="skill-bar" style="width:72%"></div></div></div>
-
-    </div>
-    <div class="section-label" style="margin-top:2.5rem;">Competitive Programming</div>
-    <div class="cp-grid">
-      <div class="cp-card" onclick="window.open('https://codeforces.com/profile/shime')"><i class="ti ti-trophy cp-icon">
-
-      </i><div class="cp-platform">Codeforces</div>
-      <div class="cp-handle">ShimelisRegassa</div></div>
-      <div class="cp-card" onclick="window.open('https://leetcode.com/u/shimexR/')"><i class="ti ti-code cp-icon">
-
-      </i><div class="cp-platform">LeetCode</div><div class="cp-handle">ShimelisRegassa</div></div>
-      <div class="cp-card" onclick="window.open('https://www.hackerrank.com/profile/shimelisregassa6')">
-        <i class="ti ti-terminal cp-icon"></i><div class="cp-platform">HackerRank</div>
-        <div class="cp-handle">ShimelisRegassa</div></div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="section-label">What I've built</div>
-    <h2>Projects</h2>
-    <div class="projects-grid">
-      <div class="project-card">
-        <div class="project-header"><div class="project-icon-wrap"><i class="ti ti-checkbox" style="font-size:20px;color:#7F77DD">
-
-        </i></div><div><div class="project-title">To-Do List App</div>
-        <div class="badge-live">&#9679; Live</div></div></div>
-        <p class="project-desc">A clean, responsive task management app built with HTML, CSS, and JavaScript — no frameworks,
-           no dependencies. Users can add, complete, and delete tasks with instant feedback. 
-          All tasks persist across sessions using localStorage, so nothing is lost on page refresh..</p>
-        <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span>
-          <span class="project-tag">JavaScript</span></div>
-        <a class="project-link" href="https://github.com/ShimelisRegassa/-TO-DO-LIST-FIRST-PROJECT" target="_blank">
-          <i class="ti ti-brand-github"></i> View Source <i class="ti ti-arrow-right"></i></a>
-      </div>
-      <div class="project-card">
-        <div class="project-header"><div class="project-icon-wrap" style="background:rgba(216,90,48,0.15)">
-          <i class="ti ti-layout-dashboard" style="font-size:20px;color:#D85A30">
-
-        </i></div><div><div class="project-title">AgroDigital</div>
-        <div class="badge-github"><i class="ti ti-brand-github" style="font-size:11px">
-
-        </i> GitHub only</div></div></div>
-        <p class="project-desc"A>A client-side digital agriculture platform built with pure HTML, CSS, and Vanilla JavaScript. 
-          Features user authentication, per-farmer data storage using localStorage, 
-          a full admin dashboard, and 8 functional modules including crop advisor, market prices, farm diary, and 
-          transport requests — with no backend or framework..</p>
-        <div class="project-tags"><span class="project-tag">HTML</span>
-          <span class="project-tag">CSS</span><span class="project-tag">JavaScript</span></div>
-        <a class="project-link" href="https://github.com/ShimelisRegassa/Digital-Agriculture" target="_blank">
-          <i class="ti ti-brand-github"></i> View Source
-           <i class="ti ti-arrow-right"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="testimonials">
-    <div class="section-label">Kind words</div>
-    <h2>What classmates say</h2>
-    <div class="testimonials-grid">
-      <div class="tcard">
-        <div class="tcard-quote">"</div>
-        <p class="tcard-text">Shimelis is one of the most dedicated developers I know at ASTU. His ability to build clean,
-           functional UIs while also excelling in competitive programming is truly impressive.</p>
-        <div class="tcard-footer"><div class="tcard-avatar" style="background:linear-gradient(135deg,#534AB7,#7F77DD);">KA</div>
-        <div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tcard-name">Kumela Adugna</div>
-        <div class="tcard-role">CSE Student &middot; ASTU</div></div></div>
-      </div>
-      <div class="tcard">
-        <div class="tcard-quote">"</div>
-        <p class="tcard-text">Working alongside Shimelis has been a pleasure. He has a sharp eye for design and 
-          always delivers well-structured, readable code. A true team player and a rising talent in our class.</p>
-        <div class="tcard-footer"><div class="tcard-avatar" style="background:linear-gradient(135deg,#D85A30,#EF9F27);">ST</div>
-        <div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tcard-name">Simera Tesfaye</div>
-        <div class="tcard-role">CSE Student &middot; ASTU</div></div></div>
-      </div>
-      <div class="tcard">
-        <div class="tcard-quote">"</div>
-        <p class="tcard-text">Shimelis approaches every problem with creativity and persistence.
-           Whether it's a coding challenge or a frontend task, he never gives up until he finds the best solution.</p>
-        <div class="tcard-footer"><div class="tcard-avatar" style="background:linear-gradient(135deg,#0F6E56,#1D9E75);">SA</div>
-        <div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="tcard-name">Sintayehu Asnake</div>
-        <div class="tcard-role">CSE Student &middot; ASTU</div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-label">Let's connect</div>
-    <h2>Get in touch</h2>
-    <p class="contact-intro">Open to collaborations, 
-      internships, and exciting projects. Feel free to reach out!</p>
-    
-    <div class="contact-split-container">
-      <form class="contact-form-wrapper" action="https://formspree.io/f/your-form-id-here" method="POST" onsubmit="handleFormSubmit(event)">
-        <div class="form-group">
-          <label for="form-name">Name</label>
-          <input type="text" id="form-name" name="name" placeholder="Shimelis Regassa" required />
+          <!-- Hero Action Buttons -->
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <i class="ti ti-folder-bolt"></i>
+              <span>View Projects</span>
+            </a>
+            <a href="#terminal" class="btn btn-secondary">
+              <i class="ti ti-terminal-2"></i>
+              <span>Launch Terminal</span>
+            </a>
+            <a href="mailto:shimelisregassa6@gmail.com" class="btn btn-ghost">
+              <i class="ti ti-send"></i>
+              <span>Hire Me</span>
+            </a>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="form-email">Email Address</label>
-          <input type="email" id="form-email" name="email" placeholder="shimelisregassa@gmail.com" required />
+
+        <!-- Avatar & Code Card Visualizer -->
+        <div class="hero-visual">
+          <div class="avatar-card">
+            <div class="avatar-glow"></div>
+            <div class="avatar-frame">
+              <img src="image/avatar.png" alt="Shimelis Regassa" class="avatar-img" onerror="this.src='image/avatar.jpg'" />
+              <div class="avatar-badge-online" title="Ready to code">
+                <span class="pulse-dot"></span>
+                <span>ONLINE</span>
+              </div>
+            </div>
+
+            <!-- Mini Floating Code Snippet Card -->
+            <div class="floating-code-card">
+              <div class="code-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="file-name">sliding_window.py</span>
+              </div>
+              <pre class="code-body"><code><span class="keyword">def</span> solve(nums, k):
+  <span class="comment"># Dynamic Window: O(N)</span>
+  l, ans = 0, 0
+  <span class="keyword">return</span> ans <span class="comment"># AC 🟢</span></code></pre>
+            </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="form-message">Your Message / Feedback</label>
-          <textarea id="form-message" name="message" rows="5" placeholder="Leave your feedback or project proposal here..." required></textarea>
+      </div>
+
+      <!-- Quick Metrics Bar -->
+      <div class="hero-stats-strip">
+        <div class="stat-item">
+          <div class="stat-value"><span class="counter" data-target="480">480</span><span class="accent-plus">+</span></div>
+          <div class="stat-desc">GitHub CP Solutions</div>
         </div>
-        <button type="submit" class="btn-submit-form">Send Message</button>
-      </form>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value"><span class="counter" data-target="153">153</span><span class="accent-plus">+</span></div>
+          <div class="stat-desc">LeetCode Solved (79E / 69M / 5H)</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value"><span class="counter" data-target="13">13</span></div>
+          <div class="stat-desc">Public GitHub Repositories</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-value">3rd <span class="stat-sub">Year</span></div>
+          <div class="stat-desc">ASTU CSE Faculty</div>
+        </div>
+      </div>
+    </section>
 
-      <div class="contact-grid">
-        <div class="contact-card" onclick="window.location.href='mailto:shimelisregassa6@gmail.com'"><i class="ti ti-mail contact-icon"></i>
-          <div><div class="contact-label">Email</div><div class="contact-value">shimelisregassa6@gmail.com</div></div></div>
-        <div class="contact-card" onclick="window.open('https://github.com/ShimelisRegassa')"><i class="ti ti-brand-github contact-icon">
+    <!-- ABOUT SECTION -->
+    <section class="section-container" id="about">
+      <div class="section-header">
+        <span class="section-eyebrow">// 01. WHO I AM</span>
+        <h2 class="section-title">Engineering with Logic &amp; Passion</h2>
+        <div class="header-line"></div>
+      </div>
 
-        </i><div><div class="contact-label">GitHub</div><div class="contact-value">ShimelisRegassa</div></div></div>
-        <div class="contact-card" onclick="window.open('https://www.linkedin.com/in/shimelis-regassa-8391563b1/')"><i class="ti ti-brand-linkedin contact-icon">
+      <div class="about-grid">
+        <div class="about-narrative">
+          <p class="about-lead">
+            I am a Computer Science &amp; Engineering student at <strong>Adama Science and Technology University (ASTU)</strong> who loves transforming abstract mathematical logic and algorithmic paradigms into fast, resilient software.
+          </p>
+          <p class="about-body">
+            My programming journey is split into two complementary drives: 
+            <strong>Competitive Programming</strong>, which sharpens my analytical rigor, algorithmic efficiency, and edge-case handling; and 
+            <strong>Full-Stack Software Development</strong>, where I architect responsive interfaces, robust backend APIs, and real-world database systems like the comprehensive <em>Mo'ata Zewude Workshop Platform</em>.
+          </p>
+          <p class="about-body">
+            Whether designing localized trilingual full-stack web apps, building responsive frontend interfaces, or optimizing dynamic sliding window and prefix sum solutions in O(N), I strive for readable, performant, and maintainable code.
+          </p>
 
-        </i><div><div class="contact-label">LinkedIn</div><div class="contact-value">Shimelis Regassa</div></div></div>
-        <div class="contact-card" onclick="window.open('https://t.me/Redeemed2334')"><i class="ti ti-brand-telegram contact-icon">
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <i class="ti ti-trophy highlight-icon"></i>
+              <div>
+                <h4>Competitive Mindset</h4>
+                <p>480+ algorithmic solutions archived on GitHub across Codeforces, LeetCode, and ASTU CP.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="ti ti-device-laptop highlight-icon"></i>
+              <div>
+                <h4>Full-Stack Capabilities</h4>
+                <p>Proven track record building applications with Python, JavaScript, Node.js, Java Swing, and SQLite.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="ti ti-users-group highlight-icon"></i>
+              <div>
+                <h4>Collaborative Teammate</h4>
+                <p>Active ASTU Tech Community contributor sharing contest solutions and open-source student tools.</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        </i><div><div class="contact-label">Telegram</div><div class="contact-value">@ShimelisRegassa</div></div></div>
-        <div class="contact-card" onclick="window.open('https://www.facebook.com/profile.php?id=61566555606915')">
-          <i class="ti ti-brand-facebook contact-icon"></i><div><div class="contact-label">Facebook</div><div class="contact-value">Shimelis Regassa</div></div></div>
+        <!-- Terminal-like Profile Card -->
+        <div class="about-card-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">shimelis@astu: ~/developer-manifest.json</span>
+          </div>
+          <div class="manifest-content">
+            <pre><code>{
+  <span class="json-key">"name"</span>: <span class="json-str">"Shimelis Regassa"</span>,
+  <span class="json-key">"institution"</span>: <span class="json-str">"Adama Science &amp; Technology Univ. (ASTU)"</span>,
+  <span class="json-key">"department"</span>: <span class="json-str">"Computer Science &amp; Engineering"</span>,
+  <span class="json-key">"github"</span>: <span class="json-str">"github.com/ShimelisRegassa (13 Repos)"</span>,
+  <span class="json-key">"primaryLanguages"</span>: [
+    <span class="json-str">"Python"</span>, <span class="json-str">"JavaScript (ES6+)"</span>, <span class="json-str">"Java"</span>, <span class="json-str">"C++"</span>
+  ],
+  <span class="json-key">"problemSolving"</span>: {
+    <span class="json-key">"leetcodeSolved"</span>: <span class="json-str">"153+ (79 Easy, 69 Med, 5 Hard)"</span>,
+    <span class="json-key">"codeforcesSolutions"</span>: <span class="json-str">"285+ Archived Solutions"</span>,
+    <span class="json-key">"masteredPatterns"</span>: [
+      <span class="json-str">"Sliding Window"</span>, <span class="json-str">"Two Pointers"</span>,
+      <span class="json-str">"Prefix Sum"</span>, <span class="json-str">"Monotonic Stack"</span>, <span class="json-str">"DP"</span>
+    ]
+  },
+  <span class="json-key">"status"</span>: <span class="json-str">"Ready to build &amp; solve problems 🚀"</span>
+}</code></pre>
+          </div>
+          <div class="manifest-footer">
+            <button class="btn-copy-manifest" onclick="copyManifest()"><i class="ti ti-copy"></i> Copy JSON</button>
+            <span class="manifest-status">// Clean &amp; Validated</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETITIVE PROGRAMMING HUB -->
+    <section class="section-container" id="cp-hub">
+      <div class="section-header">
+        <span class="section-eyebrow">// 02. ALGORITHMIC PROWESS</span>
+        <h2 class="section-title">Competitive Programming Hub</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <p class="section-subtitle">
+        I treat competitive programming as cognitive weightlifting. Here is a snapshot of my contest profiles, algorithmic competencies, and problem-solving metrics.
+      </p>
+
+      <!-- CP Platform Cards -->
+      <div class="cp-platform-grid">
+        <!-- Codeforces -->
+        <a href="https://codeforces.com/profile/shime" target="_blank" rel="noopener noreferrer" class="cp-card cf-theme">
+          <div class="cp-card-top">
+            <div class="cp-icon"><i class="ti ti-trophy"></i></div>
+            <span class="cp-badge">285+ Solutions</span>
+          </div>
+          <h3 class="cp-name">Codeforces</h3>
+          <div class="cp-handle-display">@shime</div>
+          <p class="cp-desc">Active contest participant with 285+ Python &amp; Java solutions archived in my GitHub Codeforces practice repository.</p>
+          <div class="cp-footer-link">
+            <span>View Contest Profile</span>
+            <i class="ti ti-external-link"></i>
+          </div>
+        </a>
+
+        <!-- LeetCode -->
+        <a href="https://leetcode.com/u/shimexR/" target="_blank" rel="noopener noreferrer" class="cp-card lc-theme">
+          <div class="cp-card-top">
+            <div class="cp-icon"><i class="ti ti-code"></i></div>
+            <span class="cp-badge">153+ Solved</span>
+          </div>
+          <h3 class="cp-name">LeetCode</h3>
+          <div class="cp-handle-display">@shimexR</div>
+          <p class="cp-desc">153+ problems solved (79 Easy, 69 Medium, 5 Hard) across Sliding Window, Prefix Sum, Two Pointers &amp; Monotonic Stack.</p>
+          <div class="cp-footer-link">
+            <span>View LeetCode Profile</span>
+            <i class="ti ti-external-link"></i>
+          </div>
+        </a>
+
+        <!-- HackerRank -->
+        <a href="https://www.hackerrank.com/profile/shimelisregassa6" target="_blank" rel="noopener noreferrer" class="cp-card hr-theme">
+          <div class="cp-card-top">
+            <div class="cp-icon"><i class="ti ti-terminal"></i></div>
+            <span class="cp-badge">Skill Badges</span>
+          </div>
+          <h3 class="cp-name">HackerRank</h3>
+          <div class="cp-handle-display">@shimelisregassa6</div>
+          <p class="cp-desc">Certified in Problem Solving, Algorithms, Data Structures, and Python fundamentals.</p>
+          <div class="cp-footer-link">
+            <span>View HackerRank Badges</span>
+            <i class="ti ti-external-link"></i>
+          </div>
+        </a>
+
+        <!-- ASTU Tech Community -->
+        <a href="https://github.com/ShimelisRegassa/Focus-Astu-tech-community-cp-solutions" target="_blank" rel="noopener noreferrer" class="cp-card astu-theme">
+          <div class="cp-card-top">
+            <div class="cp-icon"><i class="ti ti-school"></i></div>
+            <span class="cp-badge">32+ Writeups</span>
+          </div>
+          <h3 class="cp-name">ASTU CP Solutions</h3>
+          <div class="cp-handle-display">Open Source Vault</div>
+          <p class="cp-desc">32+ peer contest solutions &amp; Python/Java walkthroughs shared for fellow ASTU engineers.</p>
+          <div class="cp-footer-link">
+            <span>Explore Solutions Repo</span>
+            <i class="ti ti-external-link"></i>
+          </div>
+        </a>
+      </div>
+
+      <!-- DSA Focus Matrix (Derived from GitHub Solved Problem Tags) -->
+      <div class="dsa-focus-box">
+        <h3 class="dsa-box-title"><i class="ti ti-chart-dots"></i> Core Algorithms &amp; Data Structures Mastered (From GitHub Solved Tags)</h3>
+        <div class="dsa-chips-grid">
+          <div class="dsa-chip">
+            <span class="dsa-chip-title">Sliding Window &amp; Two Pointers</span>
+            <span class="dsa-chip-meta">Dynamic &amp; Fixed Windows, Colliding Pointers, Floyd's Cycle (Subarrays with K Distinct, Character Replacement)</span>
+          </div>
+          <div class="dsa-chip">
+            <span class="dsa-chip-title">Prefix Sum &amp; Difference Arrays</span>
+            <span class="dsa-chip-meta">1D Prefix Sums, Subarray Sum Equals K, Range Updates, Shifting Letters II, Corporate Flight Bookings</span>
+          </div>
+          <div class="dsa-chip">
+            <span class="dsa-chip-title">Stacks, Monotonic Stack &amp; Deques</span>
+            <span class="dsa-chip-meta">Valid Parentheses, Next Greater Element I &amp; II, Daily Temperatures, Car Fleet, Monotonic Window Deque</span>
+          </div>
+          <div class="dsa-chip">
+            <span class="dsa-chip-title">Hash Tables, Arrays &amp; Union-Find</span>
+            <span class="dsa-chip-meta">Frequency Counters, Group Anagrams, Longest Consecutive Sequence (Union-Find), String Compression</span>
+          </div>
+          <div class="dsa-chip">
+            <span class="dsa-chip-title">Recursion, Backtracking &amp; DP</span>
+            <span class="dsa-chip-meta">Permutations I &amp; II, Subsets, Combinations, Memoization, Kadane's Maximum Subarray, Tabulation</span>
+          </div>
+          <div class="dsa-chip">
+            <span class="dsa-chip-title">Binary Search, Sorting &amp; Number Theory</span>
+            <span class="dsa-chip-meta">Binary Search on Answer, Greedy Intervals, Modular Pow, Euler's Totient, Sieve of Eratosthenes, Bitwise &amp; Linked Lists</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TECHNOLOGIES SECTION -->
+    <section class="section-container" id="skills">
+      <div class="section-header">
+        <span class="section-eyebrow">// 03. TECHNICAL ARSENAL</span>
+        <h2 class="section-title">Skills &amp; Technologies</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <div class="skills-categories-grid">
+        <!-- Category 1: Languages (Synced with GitHub Repositories) -->
+        <div class="skill-category-card">
+          <div class="category-header">
+            <i class="ti ti-code category-icon"></i>
+            <h3>Languages</h3>
+          </div>
+          <div class="skill-items-list">
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>Python (CP, Algorithms &amp; Scripting)</span>
+                <span class="skill-pct">92%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 92%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>JavaScript (ES6+ / Full-Stack Web)</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>Java (OOP, Swing GUI &amp; CP)</span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 82%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>C++ &amp; TypeScript (Coursework &amp; Web)</span>
+                <span class="skill-pct">76%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 76%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Frontend Engineering -->
+        <div class="skill-category-card">
+          <div class="category-header">
+            <i class="ti ti-browser category-icon"></i>
+            <h3>Frontend Development</h3>
+          </div>
+          <div class="skill-items-list">
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>HTML5 / Semantic DOM</span>
+                <span class="skill-pct">92%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 92%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>CSS3 / Flexbox / Grid / Animations</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 88%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>DOM Manipulation &amp; Client State</span>
+                <span class="skill-pct">86%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 86%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>Responsive UI &amp; React / TypeScript</span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 82%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Backend & Databases -->
+        <div class="skill-category-card">
+          <div class="category-header">
+            <i class="ti ti-server-cog category-icon"></i>
+            <h3>Backend &amp; Databases</h3>
+          </div>
+          <div class="skill-items-list">
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>Node.js &amp; Express.js</span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 82%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>RESTful API Design &amp; Middleware</span>
+                <span class="skill-pct">84%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 84%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>SQLite &amp; Relational Schema Design</span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 82%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-info">
+                <span>LocalStorage &amp; Payment Workflows</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="progress-track"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section class="section-container" id="projects">
+      <div class="section-header">
+        <span class="section-eyebrow">// 04. PRODUCTION &amp; PRACTICE</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <p class="section-subtitle">
+        A curated selection of production-grade systems, digital platforms, and algorithmic repositories built with meticulous engineering.
+      </p>
+
+      <!-- Project Filter Controls -->
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Systems</button>
+        <button class="filter-btn" data-filter="algorithms">Algorithms &amp; CP</button>
+        <button class="filter-btn" data-filter="web">Web Applications</button>
+      </div>
+
+      <div class="projects-grid">
+        
+        <!-- PROJECT 1: MO'ATA ZEWUDE FURNITURE PLATFORM (FLAGSHIP) -->
+        <article class="project-card featured-project" data-category="fullstack web">
+          <div class="featured-ribbon">⭐ Flagship System</div>
+          <div class="project-card-header">
+            <div class="project-icon-box primary-accent">
+              <i class="ti ti-tools"></i>
+            </div>
+            <div class="project-header-meta">
+              <div class="badge-live-pulse">
+                <span class="live-dot"></span>
+                <span>Production Ready v2.4</span>
+              </div>
+              <h3 class="project-title">Mo'ata Zewude Furniture &amp; Workshop OS</h3>
+            </div>
+          </div>
+
+          <p class="project-summary">
+            A high-performance workshop management platform and client portal complying with Ethiopia PDP Proclamation 1321/2024. Features a live trilingual localization engine (English, Afaan Oromoo, Amharic), real-time millwork and joinery pricing calculator, National Fayda ID verification, multi-rail Ethiopian payments, quarantined receipt scanning with SHA-256 integrity hashing, and staff finance approval queues.
+          </p>
+
+          <div class="project-metrics-row">
+            <div class="metric-badge"><i class="ti ti-world"></i> 3 Languages (EN/OM/AM)</div>
+            <div class="metric-badge"><i class="ti ti-credit-card"></i> telebirr / CBE / Chapa</div>
+            <div class="metric-badge"><i class="ti ti-shield-check"></i> Fayda ID Verified</div>
+            <div class="metric-badge"><i class="ti ti-cpu"></i> Indicative Estimator</div>
+          </div>
+
+          <div class="project-tech-tags">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express</span>
+            <span class="tech-tag">SQLite / DB</span>
+            <span class="tech-tag">i18n Engine</span>
+            <span class="tech-tag">Cryptography</span>
+            <span class="tech-tag">RESTful API</span>
+            <span class="tech-tag">Full-Stack</span>
+          </div>
+
+          <div class="project-card-actions">
+            <button class="btn-card-action" onclick="openProjectModal('carpenter')">
+              <i class="ti ti-file-text"></i> System Architecture
+            </button>
+            <a href="https://github.com/ShimelisRegassa/Carpenter-platform" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> Repository
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: STUDENT DIRECTORY (NEW FROM GITHUB) -->
+        <article class="project-card" data-category="web">
+          <div class="project-card-header">
+            <div class="project-icon-box blue-accent">
+              <i class="ti ti-users"></i>
+            </div>
+            <div class="project-header-meta">
+              <div class="badge-tag">⭐ Starred on GitHub &middot; Nov 2026</div>
+              <h3 class="project-title">Student Directory — Academic Roster App</h3>
+            </div>
+          </div>
+
+          <p class="project-summary">
+            A responsive Student Directory application built with pure HTML5, CSS3 Flexbox, and ES6+ JavaScript. Features department filtering (Software, Electrical, Mechanical, Civil), dark/light mode with persistent localStorage, dynamic card rendering via .map()/.filter(), live counters, and XSS input sanitization.
+          </p>
+
+          <div class="project-tech-tags">
+            <span class="tech-tag">JavaScript (ES6+)</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3 Flexbox</span>
+            <span class="tech-tag">LocalStorage</span>
+            <span class="tech-tag">XSS Sanitization</span>
+          </div>
+
+          <div class="project-card-actions">
+            <a href="https://github.com/ShimelisRegassa/Student-Directory" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> Source Code
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: AGRODIGITAL -->
+        <article class="project-card" data-category="web fullstack">
+          <div class="project-card-header">
+            <div class="project-icon-box green-accent">
+              <i class="ti ti-leaf"></i>
+            </div>
+            <div class="project-header-meta">
+              <div class="badge-tag">Client-Side Architecture</div>
+              <h3 class="project-title">AgroDigital — Precision Agriculture Platform</h3>
+            </div>
+          </div>
+
+          <p class="project-summary">
+            A comprehensive digital agriculture platform engineered for regional farmers. Contains 8 functional modules: interactive Crop Advisor, dynamic Market Prices feed, persistent Farm Diary, and Transport Logistics dispatch. Built with an offline-first architecture using zero external runtime dependencies.
+          </p>
+
+          <div class="project-tech-tags">
+            <span class="tech-tag">JavaScript (ES6+)</span>
+            <span class="tech-tag">HTML5 / Semantic</span>
+            <span class="tech-tag">CSS3 Grid</span>
+            <span class="tech-tag">LocalStorage</span>
+            <span class="tech-tag">Client State</span>
+          </div>
+
+          <div class="project-card-actions">
+            <button class="btn-card-action" onclick="openProjectModal('agro')">
+              <i class="ti ti-info-circle"></i> View Modules
+            </button>
+            <a href="https://github.com/ShimelisRegassa/Digital-Agriculture" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> Source Code
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: LEETCODE & CODEFORCES PRACTICE VAULT -->
+        <article class="project-card" data-category="algorithms">
+          <div class="project-card-header">
+            <div class="project-icon-box orange-accent">
+              <i class="ti ti-code"></i>
+            </div>
+            <div class="project-header-meta">
+              <div class="badge-tag">⭐ 450+ Archived Solutions</div>
+              <h3 class="project-title">CP Problem Practice Vault</h3>
+            </div>
+          </div>
+
+          <p class="project-summary">
+            Active GitHub vaults archiving 153+ solved LeetCode problems (79 Easy, 69 Medium, 5 Hard) and 285+ Codeforces solutions. Focuses on Sliding Window, Two Pointers, Prefix Sums, Monotonic Stacks, Backtracking, Union-Find, and Dynamic Programming.
+          </p>
+
+          <div class="project-tech-tags">
+            <span class="tech-tag">Python 3</span>
+            <span class="tech-tag">Sliding Window</span>
+            <span class="tech-tag">Two Pointers</span>
+            <span class="tech-tag">Prefix Sum</span>
+            <span class="tech-tag">Monotonic Stack</span>
+          </div>
+
+          <div class="project-card-actions">
+            <a href="https://github.com/ShimelisRegassa/CP-CODE-FORCES-PROBLEM-PRACTICE" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> Codeforces Vault
+            </a>
+            <a href="https://github.com/ShimelisRegassa/CP-LEETCODE-PRACTICE-PROBLEM" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> LeetCode Vault
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 5: ASTU TECH COMMUNITY CP SOLUTIONS -->
+        <article class="project-card" data-category="algorithms">
+          <div class="project-card-header">
+            <div class="project-icon-box purple-accent">
+              <i class="ti ti-binary-tree"></i>
+            </div>
+            <div class="project-header-meta">
+              <div class="badge-tag">Competitive Programming</div>
+              <h3 class="project-title">ASTU Tech Community CP Solutions</h3>
+            </div>
+          </div>
+
+          <p class="project-summary">
+            An open educational repository of 32+ algorithmic solutions from Codeforces contests for ASTU peers. Features clear Python and Java implementations with O(N) and O(N log N) complexity patterns across arrays, hashing, greedy, and math.
+          </p>
+
+          <div class="project-tech-tags">
+            <span class="tech-tag">Python 3</span>
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Data Structures</span>
+            <span class="tech-tag">Algorithms</span>
+            <span class="tech-tag">ASTU Community</span>
+          </div>
+
+          <div class="project-card-actions">
+            <a href="https://github.com/ShimelisRegassa/Focus-Astu-tech-community-cp-solutions" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> Explore Solutions Repo
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 6: STUDENT REGISTRATION GUI (JAVA SWING) -->
+        <article class="project-card" data-category="fullstack">
+          <div class="project-card-header">
+            <div class="project-icon-box orange-accent">
+              <i class="ti ti-app-window"></i>
+            </div>
+            <div class="project-header-meta">
+              <div class="badge-tag">Desktop OOP Application</div>
+              <h3 class="project-title">Student Registration GUI (Java Swing)</h3>
+            </div>
+          </div>
+
+          <p class="project-summary">
+            A custom-styled Java Swing desktop application built purely with javax.swing and java.awt. Features an undecorated draggable window with gradient title bar, masked credentials, department &amp; course checklists, and dynamic summary dialogs.
+          </p>
+
+          <div class="project-tech-tags">
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Java Swing</span>
+            <span class="tech-tag">AWT</span>
+            <span class="tech-tag">OOP</span>
+          </div>
+
+          <div class="project-card-actions">
+            <a href="https://github.com/ShimelisRegassa/JAVA-SWING" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> View Source
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 7: TASKFLOW TO-DO LIST -->
+        <article class="project-card" data-category="web">
+          <div class="project-card-header">
+            <div class="project-icon-box blue-accent">
+              <i class="ti ti-checklist"></i>
+            </div>
+            <div class="project-header-meta">
+              <div class="badge-tag">Productivity Engine</div>
+              <h3 class="project-title">TaskFlow — Minimalist Task Engine</h3>
+            </div>
+          </div>
+
+          <p class="project-summary">
+            A fast, responsive task management application built with pure Vanilla JavaScript. Leverages event delegation for minimal DOM footprint, real-time filtering (active, completed, all), and seamless localStorage persistence across browser sessions.
+          </p>
+
+          <div class="project-tech-tags">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">Vanilla JS</span>
+            <span class="tech-tag">LocalStorage</span>
+          </div>
+
+          <div class="project-card-actions">
+            <a href="https://github.com/ShimelisRegassa/-TO-DO-LIST-FIRST-PROJECT" target="_blank" rel="noopener noreferrer" class="btn-card-action github-btn">
+              <i class="ti ti-brand-github"></i> View Source
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CLI TERMINAL (DEV & CP FEATURE) -->
+    <section class="section-container" id="terminal">
+      <div class="section-header">
+        <span class="section-eyebrow">// 05. INTERACTIVE SHELL</span>
+        <h2 class="section-title">Developer Terminal</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <p class="section-subtitle">
+        Interact with my portfolio directly through a developer terminal shell. Try commands or click the shortcut chips below!
+      </p>
+
+      <div class="terminal-container">
+        <div class="terminal-topbar">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="terminal-tab">
+            <i class="ti ti-terminal"></i>
+            <span>shimelis@portfolio: ~ (bash)</span>
+          </div>
+          <div class="terminal-actions">
+            <button class="btn-terminal-clear" onclick="clearTerminal()" title="Clear terminal">
+              <i class="ti ti-eraser"></i> Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="terminal-body" id="terminalOutput">
+          <div class="term-line welcome-text">
+            <span>Welcome to <strong>Shimelis's Interactive Shell v2.1</strong></span>
+          </div>
+          <div class="term-line text-muted">
+            <span>Type <code class="term-cmd-highlight">help</code> to see available commands or click the buttons below.</span>
+          </div>
+          <div class="term-line text-muted">
+            <span>Try: <code class="term-cmd-highlight">solve</code>, <code class="term-cmd-highlight">projects</code>, <code class="term-cmd-highlight">skills</code>, <code class="term-cmd-highlight">cp</code>, <code class="term-cmd-highlight">about</code>, <code class="term-cmd-highlight">contact</code></span>
+          </div>
+          <!-- Dynamic output injected here -->
+        </div>
+
+        <!-- Terminal Input Line -->
+        <div class="terminal-input-row">
+          <span class="terminal-prompt">shimelis@astu:~$</span>
+          <input type="text" id="terminalInput" class="terminal-input" placeholder="Type a command and press Enter..." autocomplete="off" spellcheck="false" />
+        </div>
+
+        <!-- Quick Command Chips -->
+        <div class="terminal-shortcuts">
+          <span class="shortcut-label">Quick Commands:</span>
+          <button class="shortcut-btn" onclick="runCommand('help')">help</button>
+          <button class="shortcut-btn" onclick="runCommand('solve')">solve (run CP test)</button>
+          <button class="shortcut-btn" onclick="runCommand('projects')">projects</button>
+          <button class="shortcut-btn" onclick="runCommand('cp')">cp stats</button>
+          <button class="shortcut-btn" onclick="runCommand('skills')">skills</button>
+          <button class="shortcut-btn" onclick="runCommand('contact')">contact</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section-container" id="testimonials">
+      <div class="section-header">
+        <span class="section-eyebrow">// 06. PEER REVIEWS</span>
+        <h2 class="section-title">Kind Words from Classmates</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="ti ti-quote"></i></div>
+          <p class="testimonial-quote">
+            "Shimelis is one of the most dedicated developers I know at ASTU. His ability to build clean, functional UIs while also excelling in competitive programming and algorithmic puzzles is truly impressive."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar gradient-purple">KA</div>
+            <div class="author-details">
+              <div class="stars-row">★★★★★</div>
+              <h4 class="author-name">Kumela Adugna</h4>
+              <span class="author-role">CSE Student &middot; ASTU</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="ti ti-quote"></i></div>
+          <p class="testimonial-quote">
+            "Working alongside Shimelis has been a pleasure. He has a sharp eye for modern design and always delivers well-structured, readable, and mathematically sound code. A true team player and a rising talent in our class."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar gradient-orange">ST</div>
+            <div class="author-details">
+              <div class="stars-row">★★★★★</div>
+              <h4 class="author-name">Simera Tesfaye</h4>
+              <span class="author-role">CSE Student &middot; ASTU</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="ti ti-quote"></i></div>
+          <p class="testimonial-quote">
+            "Shimelis approaches every problem with persistence and creativity. Whether it's an algorithmic contest problem or a full-stack frontend challenge, he never gives up until he finds the optimal solution."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar gradient-green">SA</div>
+            <div class="author-details">
+              <div class="stars-row">★★★★★</div>
+              <h4 class="author-name">Sintayehu Asnake</h4>
+              <span class="author-role">CSE Student &middot; ASTU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section-container" id="contact">
+      <div class="section-header">
+        <span class="section-eyebrow">// 07. GET IN TOUCH</span>
+        <h2 class="section-title">Let's Connect &amp; Collaborate</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <p class="section-subtitle">
+        Interested in hiring me for software engineering roles, hackathon collaboration, or competitive programming mentorship? Let's talk!
+      </p>
+
+      <div class="contact-layout">
+        <!-- Interactive Contact Form -->
+        <div class="contact-form-panel">
+          <form class="contact-form" id="portfolioContactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <div class="input-with-icon">
+                <i class="ti ti-user"></i>
+                <input type="text" id="contactName" name="name" placeholder="e.g. Alex Morgan" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <div class="input-with-icon">
+                <i class="ti ti-mail"></i>
+                <input type="email" id="contactEmail" name="email" placeholder="alex@company.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject / Opportunity</label>
+              <div class="input-with-icon">
+                <i class="ti ti-briefcase"></i>
+                <input type="text" id="contactSubject" name="subject" placeholder="Software Engineering Internship / Project" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <div class="input-with-icon textarea-icon">
+                <i class="ti ti-message"></i>
+                <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about your project, team, or opportunity..." required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              <span>Send Message</span>
+              <i class="ti ti-send"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Social & Contact Quick Connect Cards -->
+        <div class="contact-info-panel">
+          <div class="contact-info-card" onclick="copyText('shimelisregassa6@gmail.com', 'Email copied to clipboard!')">
+            <div class="contact-info-icon"><i class="ti ti-mail"></i></div>
+            <div class="contact-info-text">
+              <span class="info-label">Direct Email (Click to copy)</span>
+              <span class="info-val">shimelisregassa6@gmail.com</span>
+            </div>
+            <i class="ti ti-copy action-copy-icon"></i>
+          </div>
+
+          <a href="https://github.com/ShimelisRegassa" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+            <div class="contact-info-icon"><i class="ti ti-brand-github"></i></div>
+            <div class="contact-info-text">
+              <span class="info-label">GitHub</span>
+              <span class="info-val">ShimelisRegassa</span>
+            </div>
+            <i class="ti ti-arrow-up-right action-copy-icon"></i>
+          </a>
+
+          <a href="https://www.linkedin.com/in/shimelis-regassa-8391563b1/" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+            <div class="contact-info-icon"><i class="ti ti-brand-linkedin"></i></div>
+            <div class="contact-info-text">
+              <span class="info-label">LinkedIn</span>
+              <span class="info-val">Shimelis Regassa</span>
+            </div>
+            <i class="ti ti-arrow-up-right action-copy-icon"></i>
+          </a>
+
+          <a href="https://t.me/Redeemed2334" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+            <div class="contact-info-icon"><i class="ti ti-brand-telegram"></i></div>
+            <div class="contact-info-text">
+              <span class="info-label">Telegram</span>
+              <span class="info-val">@Redeemed2334</span>
+            </div>
+            <i class="ti ti-arrow-up-right action-copy-icon"></i>
+          </a>
+
+          <a href="https://codeforces.com/profile/shime" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+            <div class="contact-info-icon"><i class="ti ti-trophy"></i></div>
+            <div class="contact-info-text">
+              <span class="info-label">Codeforces</span>
+              <span class="info-val">@shime</span>
+            </div>
+            <i class="ti ti-arrow-up-right action-copy-icon"></i>
+          </a>
+
+          <a href="https://leetcode.com/u/shimexR/" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+            <div class="contact-info-icon"><i class="ti ti-code"></i></div>
+            <div class="contact-info-text">
+              <span class="info-label">LeetCode</span>
+              <span class="info-val">@shimexR</span>
+            </div>
+            <i class="ti ti-arrow-up-right action-copy-icon"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-left">
+        <span class="footer-logo">&lt;SR. /&gt;</span>
+        <p>Architecting robust software with algorithmic precision.</p>
+      </div>
+      <div class="footer-center">
+        <span>Designed &amp; Developed by <strong>Shimelis Regassa</strong></span>
+        <span>ASTU Computer Science &amp; Engineering &middot; 2026</span>
+      </div>
+      <div class="footer-right">
+        <a href="#home" class="btn-back-to-top" title="Back to top">
+          <i class="ti ti-arrow-up"></i>
+        </a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <footer>Designed &amp; built by <span>Shimelis Regassa</span> &middot; 2026 &middot; ASTU CSE</footer>
+  <!-- MODAL: PROJECT ARCHITECTURE VIEWER -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeProjectModal()">&times;</button>
+      <div class="modal-content" id="modalDynamicContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
 
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
 </body>
 </html>
