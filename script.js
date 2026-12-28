@@ -158,6 +158,10 @@ const CLI_COMMANDS = {
 
   projects: () => `
 <div class="term-line term-output-res">
+  <strong>0. EthioAgri — National Agricultural Trade &amp; Advisory Portal (LIVE)</strong><br>
+  &nbsp;&nbsp;&bull; Live URL: <a href="https://ethioagri-web.vercel.app" target="_blank" style="color:#34d399">https://ethioagri-web.vercel.app</a><br>
+  &nbsp;&nbsp;&bull; Repos: <a href="https://github.com/ShimelisRegassa/ethioagri-web" target="_blank" style="color:#38bdf8">ethioagri-web</a> &amp; <a href="https://github.com/ShimelisRegassa/ethioagri-api" target="_blank" style="color:#38bdf8">ethioagri-api</a><br>
+  &nbsp;&nbsp;&bull; Stack: Next.js 15, NestJS, PostgreSQL, TypeScript, Tailwind CSS, EN/OM/AM<br><br>
   <strong>1. Mo'ata Zewude Furniture &amp; Workshop OS (v2.4)</strong><br>
   &nbsp;&nbsp;&bull; Repo: <a href="https://github.com/ShimelisRegassa/Carpenter-platform" target="_blank" style="color:#38bdf8">github.com/ShimelisRegassa/Carpenter-platform</a><br>
   &nbsp;&nbsp;&bull; Stack: Node.js, Express, SQLite, Vanilla JS, Trilingual EN/OM/AM<br><br>
@@ -289,6 +293,17 @@ function initProjectFilters() {
 
 // --- 5. PROJECT ARCHITECTURE MODAL VIEWER ---
 const PROJECT_MODAL_DETAILS = {
+  ethioagri: {
+    title: "EthioAgri — National Agricultural Trade & Advisory Portal",
+    sub: "Full-Stack Agricultural Commerce, Advisory & Logistics Platform",
+    overview: "Live at https://ethioagri-web.vercel.app (API hosted on Railway at https://ethioagri-api-production-d6a1e672.up.railway.app). Built to connect Ethiopian farmers directly with verified buyers, cooperatives, transport fleets, warehouses, machinery providers, and agronomists.",
+    architecture: [
+      "Frontend & Localization: Next.js 15 App Router with full English, Afaan Oromoo (OM), and Amharic (AM) runtime translation across 28 routes.",
+      "Backend & Database: NestJS modular REST API backed by PostgreSQL with Zod validation, JWT + HTTP-only refresh cookie rotation, MFA, and multi-role RBAC.",
+      "End-to-End Trade & Logistics: Marketplace listings, counter-offers, delivery arrangements (buyer-arranged, seller-arranged, or platform-assisted transport), and cooperative bulk aggregation.",
+      "Secure Media & AI Agronomy: Signed/authenticated Cloudinary uploads for receipts and verification documents, plus a multilingual crop advisory & symptom-checking AI assistant with consultant escalation."
+    ]
+  },
   carpenter: {
     title: "Mo'ata Zewude Furniture & Workshop OS (v2.4)",
     sub: "Full-Stack Enterprise Operating System & Client Portal",
