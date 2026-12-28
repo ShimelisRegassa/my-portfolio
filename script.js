@@ -168,10 +168,7 @@ const CLI_COMMANDS = {
   <strong>2. Student Directory — Academic Roster App</strong><br>
   &nbsp;&nbsp;&bull; Repo: <a href="https://github.com/ShimelisRegassa/Student-Directory" target="_blank" style="color:#38bdf8">github.com/ShimelisRegassa/Student-Directory</a><br>
   &nbsp;&nbsp;&bull; Stack: HTML5, CSS3 Flexbox, ES6+ JS, LocalStorage, XSS Sanitization<br><br>
-  <strong>3. AgroDigital Platform</strong><br>
-  &nbsp;&nbsp;&bull; Repo: <a href="https://github.com/ShimelisRegassa/Digital-Agriculture" target="_blank" style="color:#38bdf8">github.com/ShimelisRegassa/Digital-Agriculture</a><br>
-  &nbsp;&nbsp;&bull; Highlights: 8 offline-first agricultural modules for farmers.<br><br>
-  <strong>4. CP Practice Vaults (LeetCode + Codeforces + ASTU CP)</strong><br>
+  <strong>3. CP Practice Vaults (LeetCode + Codeforces + ASTU CP)</strong><br>
   &nbsp;&nbsp;&bull; 480+ archived solutions in Python &amp; Java across 3 GitHub repositories.
 </div>`,
 
@@ -315,17 +312,6 @@ const PROJECT_MODAL_DETAILS = {
       "Quarantined Receipt Storage (AC-05, AC-44): Deposition screenshots scanned with SHA-256 cryptographic content hashes before finance staff verification.",
       "Separation of Duties (AC-48): Quotes creators cannot approve payments; receipts verify against bank ledgers.",
       "Audio/Video Testimonial Hub: Waveform audio playback, captioned videos, and verified Fayda ID client reviews."
-    ]
-  },
-  agro: {
-    title: "AgroDigital — Precision Agriculture Platform",
-    sub: "Client-Side Progressive Agricultural Web Application",
-    overview: "Engineered to empower local farmers with accessible agronomy tools, market price discovery, and transport dispatch without requiring continuous internet connectivity.",
-    architecture: [
-      "Offline-First Architecture: Zero-dependency state machine persisted entirely inside localStorage.",
-      "Crop Advisor Engine: Rule-based soil type and rainfall matching recommendations.",
-      "Market Index Tracker: Dynamic pricing comparison across regional agricultural trading hubs.",
-      "Farm Diary & Logistics: Per-farmer inventory and tractor/truck transport dispatch request tracker."
     ]
   }
 };
