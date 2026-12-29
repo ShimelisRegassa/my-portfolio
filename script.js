@@ -10,7 +10,7 @@
 
 // --- 1. DYNAMIC TYPING EFFECT ---
 const phrases = [
-  "Competitive Programmer & DSA Specialist",
+  "Competitive Programmer",
   "Full-Stack Web & Systems Developer",
   "Computer Science & Engineering Student @ ASTU",
   "Algorithmic Problem Solver (O(N log N))",
